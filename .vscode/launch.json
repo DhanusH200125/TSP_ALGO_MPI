@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "make clean"
+        },
+        {
+            "label": "Run Serial (berlin52)",
+            "type": "shell",
+            "command": "./tsp_serial data/berlin52.tsp",
+            "dependsOn": ["Build Project"]
+        },
+        {
+            "label": "Run Parallel 4 Processes (berlin52)",
+            "type": "shell",
+            "command": "mpirun -np 4 ./tsp_parallel data/berlin52.tsp",
+            "dependsOn": ["Build Project"]
+        }
+    ]
+}

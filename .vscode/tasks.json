@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build All",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "make clean",
+            "problemMatcher": []
+        },
+        {
+            "label": "Rebuild",
+            "type": "shell",
+            "command": "make clean && make",
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run Serial (berlin52)",
+            "type": "shell",
+            "command": "./tsp_serial data/berlin52.tsp",
+            "dependsOn": ["Build All"],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Parallel 2 (berlin52)",
+            "type": "shell",
+            "command": "mpirun -np 2 ./tsp_parallel data/berlin52.tsp",
+            "dependsOn": ["Build All"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Parallel 4 (berlin52)",
+            "type": "shell",
+            "command": "mpirun -np 4 ./tsp_parallel data/berlin52.tsp",
+            "dependsOn": ["Build All"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Parallel 8 (d198)",
+            "type": "shell",
+            "command": "mpirun -np 8 ./tsp_parallel data/d198.tsp",
+            "dependsOn": ["Build All"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Serial",
+            "type": "shell",
+            "command": "make test-serial",
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Parallel",
+            "type": "shell",
+            "command": "make test-parallel",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run All Tests",
+            "type": "shell",
+            "command": "make test-all",
+            "problemMatcher": []
+        }
+    ]
+}
